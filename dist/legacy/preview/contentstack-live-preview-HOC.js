@@ -209,6 +209,10 @@ var _ContentstackLivePreview = class _ContentstackLivePreview {
    * Utils.addEditableTags(entry, "blog_post", true, "en-us");
    * ContentstackLivePreview.setPageContext({ entryUid: entry.uid, contentTypeUid: "blog_post" });
    * ```
+   *
+   * A page rendered by a Studio template can also pass `compositionUid`, the
+   * template's `composable_uid`, so "Start Editing" opens that template when
+   * several claim the content type.
    */
   static setPageContext(context) {
     var _a;
@@ -233,7 +237,7 @@ var _ContentstackLivePreview = class _ContentstackLivePreview {
    * @returns The version of the SDK as a string.
    */
   static getSdkVersion() {
-    return "4.6.1";
+    return "4.7.0";
   }
 };
 _ContentstackLivePreview.previewConstructors = {};

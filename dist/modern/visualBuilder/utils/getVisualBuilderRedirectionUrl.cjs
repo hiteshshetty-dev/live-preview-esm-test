@@ -60,12 +60,15 @@ function getVisualBuilderRedirectionUrl() {
   if (localeToUse) {
     searchParams.set("locale", localeToUse);
   }
-  const { entryUid, contentTypeUid } = (0, import_resolvePageContext.resolvePageContext)();
+  const { entryUid, contentTypeUid, compositionUid } = (0, import_resolvePageContext.resolvePageContext)();
   if (entryUid) {
     searchParams.set("entry_uid", entryUid);
   }
   if (contentTypeUid) {
     searchParams.set("content_type_uid", contentTypeUid);
+  }
+  if (compositionUid) {
+    searchParams.set("composition_uid", compositionUid);
   }
   const completeURL = new URL(
     `/#!/stack/${apiKey}/visual-editor?${searchParams.toString()}`,

@@ -329,11 +329,13 @@ var LivePreviewEditButton = class {
         entry_uid,
         locale,
         variant,
-        fieldPathWithIndex
+        fieldPathWithIndex,
+        instance
       } = extractDetailsFromCslp(cslpTag);
       if (inIframe() || isOpeningInNewTab()) {
         (_a = livePreviewPostMessage) == null ? void 0 : _a.send("scroll", {
           field: fieldPathWithIndex,
+          instancePath: instance.fieldPathWithIndex,
           content_type_uid,
           entry_uid,
           variant,
@@ -346,7 +348,7 @@ var LivePreviewEditButton = class {
             locale,
             entry_uid,
             variant,
-            fieldPathWithIndex
+            instance.fieldPathWithIndex
           );
           window.open(redirectUrl, "_blank");
         } catch (error) {

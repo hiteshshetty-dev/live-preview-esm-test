@@ -1,5 +1,5 @@
 import { OnEntryChangeCallback, OnEntryChangeConfig, OnEntryChangeCallbackUID, OnEntryChangeUnsubscribeParameters } from '../livePreview/types/onEntryChangeCallback.type.js';
-import { IInitData, IExportedConfig } from '../types/types.js';
+import { IInitData, IExportedConfig, IPageContext } from '../types/types.js';
 import '../visualBuilder/types/collab.types.js';
 
 declare class ContentstackLivePreview {
@@ -111,11 +111,12 @@ declare class ContentstackLivePreview {
      * Utils.addEditableTags(entry, "blog_post", true, "en-us");
      * ContentstackLivePreview.setPageContext({ entryUid: entry.uid, contentTypeUid: "blog_post" });
      * ```
+     *
+     * A page rendered by a Studio template can also pass `compositionUid`, the
+     * template's `composable_uid`, so "Start Editing" opens that template when
+     * several claim the content type.
      */
-    static setPageContext(context: {
-        entryUid: string;
-        contentTypeUid: string;
-    }): void;
+    static setPageContext(context: IPageContext): void;
     /**
      * Retrieves the version of the SDK.
      * @returns The version of the SDK as a string.

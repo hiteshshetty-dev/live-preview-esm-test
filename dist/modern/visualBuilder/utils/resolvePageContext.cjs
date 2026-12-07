@@ -34,11 +34,36 @@ __export(resolvePageContext_exports, {
 });
 module.exports = __toCommonJS(resolvePageContext_exports);
 var import_configManager = __toESM(require("../../configManager/configManager.cjs"), 1);
-function resolvePageContext() {
-  const configCtx = import_configManager.default.get().pageContext;
+var PAGE_CONTEXT_META_NAMES = {
+  entryUid: "contentstack:entry-uid",
+  contentTypeUid: "contentstack:content-type-uid",
+  compositionUid: "contentstack:composition-uid"
+};
+function readMetaTag(name) {
+  return document.querySelector(`meta[name="${name}"]`)?.getAttribute("content") ?? void 0;
+}
+function pageContextFromMetaTags() {
   return {
-    entryUid: configCtx?.entryUid ?? window.__CS_PAGE_CONTEXT__?.entryUid ?? document.querySelector('meta[name="contentstack:entry-uid"]')?.getAttribute("content") ?? void 0,
-    contentTypeUid: configCtx?.contentTypeUid ?? window.__CS_PAGE_CONTEXT__?.contentTypeUid ?? document.querySelector('meta[name="contentstack:content-type-uid"]')?.getAttribute("content") ?? void 0
+    entryUid: readMetaTag(PAGE_CONTEXT_META_NAMES.entryUid),
+    contentTypeUid: readMetaTag(PAGE_CONTEXT_META_NAMES.contentTypeUid),
+    compositionUid: readMetaTag(PAGE_CONTEXT_META_NAMES.compositionUid)
+  };
+}
+function resolvePageContext() {
+  const sources = [
+    import_configManager.default.get().pageContext,
+    window.__CS_PAGE_CONTEXT__,
+    pageContextFromMetaTags()
+  ];
+  const firstOf = (field) => sources.find((source) => source?.[field] != null)?.[field] ?? void 0;
+  const entryUid = firstOf("entryUid");
+  const templateSource = entryUid ? sources.find(
+    (source) => source?.entryUid === entryUid && Boolean(source.compositionUid)
+  ) : void 0;
+  return {
+    entryUid,
+    contentTypeUid: firstOf("contentTypeUid"),
+    compositionUid: templateSource?.compositionUid
   };
 }
 // Annotate the CommonJS export names for ESM import in node:
